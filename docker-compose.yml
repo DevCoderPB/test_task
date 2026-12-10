@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rivermark-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rivermark
+      POSTGRES_PASSWORD: rivermark
+      POSTGRES_DB: rivermark
+    ports:
+      - "5434:5432"
+    volumes:
+      - rivermark_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rivermark -d rivermark"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  rivermark_pg:
